@@ -450,30 +450,43 @@
       return listaNoua
     }
 
+
     function listaJSON(lista) {
-      var listaNoua = []
+      let listaNoua = []
       try {
         const db = JSON.parse(lista)
 
         for (var i = 0; i < db.length; i++) {
           if (db[i].duration) {
-            var identificator = db[i].id
-            var nume = db[i].title
-            var duration = db[i].duration
+            let identificator = db[i].id
+            let nume = db[i].title
+            let duration = db[i].duration
+            let start, stop
 
-            var start = Math.floor(Math.random() * duration / 4)
-            var stop = Math.min(duration, Math.floor(start + fadeSeconds * 2 + (Math.random() * duration / start)))
+            if (false) {
+              start = Math.floor(Math.random() * duration / 4)
+              stop = Math.min(duration, Math.floor(start + fadeSeconds * 2 + (Math.random() * duration / start)))
 
-            var lung = stop - start
-            if (lung <= ((fadeSeconds * 2) + 2)) {
-              start = start - Math.floor(Math.random() * duration / 4)
-              stop = stop + 10
+              let lung = stop - start
+              if (lung <= ((fadeSeconds * 2) + 2)) {
+                start = start - Math.floor(Math.random() * duration / 4)
+                stop = stop + 10
+              }
+
+              start = Math.max(start, 0)
+              stop = Math.min(stop, duration)
+            } else {
+              let interval = duration - (2 * fadeSeconds) - 2
+
+              start = Math.floor(Math.random() * (interval + 1))
+              stop = start + (2 * fadeSeconds) + 2
+
+              console.log(duration, interval, start, stop)
             }
 
-            start = Math.max(start, 0)
-            stop = Math.min(stop, duration)
 
-            var sublista = [identificator, nume, duration, start, stop]
+
+            let sublista = [identificator, nume, duration, start, stop]
             listaNoua.push(sublista)
           }
         }
